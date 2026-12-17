@@ -1145,7 +1145,7 @@ export const travelData = {
           duration: "14 days",
           difficulty: "Strenuous",
           highlight: "The otherworldly silence at 4,919m with the lake frozen below.",
-          blogSlug: "tilicho-lake-highest-lake-trek",
+          blogSlug: "tilicho-highest-altitude-lake-trek",
           hasGallery: true,
           backgroundMusic: {
             src: "https://amrit.cloud/media/travel/tilicho-lake/audio/tilicho-ambient.mp3",

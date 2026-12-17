@@ -180,7 +180,7 @@ describe("DestinationDetail", () => {
     );
     expect(screen.getByTestId("dest-blog-link")).toHaveAttribute(
       "href",
-      "/blogs/tilicho-lake-highest-lake-trek"
+      "/blogs/tilicho-highest-altitude-lake-trek"
     );
   });
 
