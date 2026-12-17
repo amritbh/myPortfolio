@@ -171,6 +171,19 @@ describe("DestinationDetail", () => {
     );
   });
 
+  it("renders gallery and Read Story button for Tilicho Lake", () => {
+    renderAt("nepal", "tilicho-lake");
+    expect(screen.getByTestId("dest-gallery-section")).toBeInTheDocument();
+    expect(screen.getByTestId("mock-photo-gallery")).toHaveAttribute(
+      "data-destination",
+      "tilicho-lake"
+    );
+    expect(screen.getByTestId("dest-blog-link")).toHaveAttribute(
+      "href",
+      "/blogs/tilicho-lake-highest-lake-trek"
+    );
+  });
+
   it("does NOT render the Read Story button when blogSlug is null", () => {
     const noSlugDest = nepalCountry.destinations.find((d) => !d.blogSlug);
     if (noSlugDest) {
