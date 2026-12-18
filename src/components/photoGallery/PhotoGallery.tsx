@@ -7,38 +7,18 @@ interface PhotoGalleryProps {
   columns?: number;
   maxVisible?: number;
   detailMode?: boolean; // disables pop-out hover; nav arrows always visible
-  musicSrc?: string;
-  musicTitle?: string;
+  videoAudioEnabled?: boolean;
 }
 
 const PhotoGallery: React.FC<PhotoGalleryProps> = ({
   destinationId,
   detailMode = false,
-  musicSrc,
-  musicTitle,
+  videoAudioEnabled = false,
 }) => {
   const [images, setImages] = useState<GalleryImage[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-  const [musicPlaying, setMusicPlaying] = useState(false);
-  const audioRef = React.useRef<HTMLAudioElement>(null);
-
-  const toggleMusic = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (musicPlaying) {
-      audio.pause();
-      setMusicPlaying(false);
-    } else {
-      void audio.play()
-        .then(() => setMusicPlaying(true))
-        .catch(() => setMusicPlaying(false));
-    }
-  };
-
   useEffect(() => {
     let isMounted = true;
     setLoading(true);
@@ -82,6 +62,7 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
   if (!images || images.length === 0 || !currentImage) return null;
 
   const total = images.length;
+  const enableVideoAudio = detailMode && videoAudioEnabled;
 
   const goNext = (e?: React.MouseEvent) => {
     e?.stopPropagation();
@@ -100,27 +81,13 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {musicSrc && (
-          <>
-            <audio ref={audioRef} src={musicSrc} loop preload="none" />
-            <button
-              type="button"
-              className="gallery-music-toggle"
-              onClick={toggleMusic}
-              aria-label={musicPlaying ? `Pause ${musicTitle || "background music"}` : `Play ${musicTitle || "background music"}`}
-              title={musicPlaying ? "Pause background music" : "Play background music"}
-            >
-              {musicPlaying ? "❚❚" : "♪"}
-            </button>
-          </>
-        )}
         {currentImage.type === "video" ? (
           <video
             src={currentImage.src}
             controls
-            autoPlay
-            muted
-            className="gallery-carousel-media"
+            autoPlay={!enableVideoAudio}
+            muted={!enableVideoAudio}
+            className="gallery-carousel-media gallery-carousel-video"
             data-testid="gallery-video"
             onEnded={() => {
               if (isHovered) goNext();

@@ -1065,10 +1065,7 @@ export interface DestinationEntry {
   difficulty?: "Easy" | "Moderate" | "Challenging" | "Extreme";
   highlight?: string;
   hasGallery?: boolean;
-  backgroundMusic?: {
-    src: string;
-    title: string;
-  };
+  videoAudioEnabled?: boolean;
   coordinates?: [number, number]; // [lat, lng]
   elevationProfile?: ElevationPoint[];
 }
@@ -1147,10 +1144,7 @@ export const travelData = {
           highlight: "The otherworldly silence at 4,919m with the lake frozen below.",
           blogSlug: "tilicho-highest-altitude-lake-trek",
           hasGallery: true,
-          backgroundMusic: {
-            src: "https://amrit.cloud/media/travel/tilicho-lake/audio/tilicho-ambient.mp3",
-            title: "Tilicho ambient",
-          },
+          videoAudioEnabled: true,
           elevationProfile: [
             { day: 1,  altitude: 760,  campName: "Besisahar" },
             { day: 2,  altitude: 2670, campName: "Chame" },

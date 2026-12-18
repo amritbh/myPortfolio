@@ -304,6 +304,18 @@
   margin: 2em 0;
 }
 
+.markdown-body video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+  margin: 2em auto;
+  border-radius: 8px;
+  background-color: #000;
+}
+
 .markdown-body blockquote {
   border-left: 3px solid #1a8917;
   margin: 2em 0;

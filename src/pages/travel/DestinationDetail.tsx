@@ -370,8 +370,7 @@ const DestinationDetail: React.FC<DestinationDetailProps> = ({
                     <PhotoGallery
                       destinationId={dest.id}
                       detailMode={true}
-                      musicSrc={dest.backgroundMusic?.src}
-                      musicTitle={dest.backgroundMusic?.title}
+                      videoAudioEnabled={dest.videoAudioEnabled}
                     />
                   </Suspense>
                 </section>
