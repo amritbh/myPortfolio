@@ -76,6 +76,41 @@ describe("PhotoGallery Inline Carousel", () => {
     expect(img).toHaveAttribute("src", mockImages[0].src);
   });
 
+  it("plays and pauses optional background music on request", async () => {
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, "play")
+      .mockResolvedValue(undefined);
+    const pause = vi
+      .spyOn(HTMLMediaElement.prototype, "pause")
+      .mockImplementation(() => {});
+
+    await act(async () => {
+      render(
+        <PhotoGallery
+          destinationId="test-dest"
+          musicSrc="/tilicho-ambient.mp3"
+          musicTitle="Tilicho ambient"
+        />
+      );
+    });
+
+    const toggle = screen.getByRole("button", { name: "Play Tilicho ambient" });
+    await act(async () => {
+      fireEvent.click(toggle);
+    });
+
+    expect(play).toHaveBeenCalledOnce();
+    expect(
+      screen.getByRole("button", { name: "Pause Tilicho ambient" })
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Pause Tilicho ambient" }));
+    expect(pause).toHaveBeenCalledOnce();
+
+    play.mockRestore();
+    pause.mockRestore();
+  });
+
   it("shows correct counter text for first image (1 / 3)", async () => {
     await act(async () => {
       render(<PhotoGallery destinationId="test-dest" />);

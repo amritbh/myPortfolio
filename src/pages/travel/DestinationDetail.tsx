@@ -367,7 +367,12 @@ const DestinationDetail: React.FC<DestinationDetailProps> = ({
                     Gallery
                   </h2>
                   <Suspense fallback={null}>
-                    <PhotoGallery destinationId={dest.id} detailMode={true} />
+                    <PhotoGallery
+                      destinationId={dest.id}
+                      detailMode={true}
+                      musicSrc={dest.backgroundMusic?.src}
+                      musicTitle={dest.backgroundMusic?.title}
+                    />
                   </Suspense>
                 </section>
               </Fade>
