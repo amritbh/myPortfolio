@@ -113,6 +113,27 @@ describe("BlogDetail Component", () => {
     });
   });
 
+  it("sets embedded video volume to 60 percent by default", async () => {
+    vi.spyOn(apiClient, "fetchBlogBySlug").mockResolvedValueOnce({
+      slug: "test-blog",
+      title: "Test Blog",
+      content: '<video controls><source src="/clip.mp4" type="video/mp4"></video>',
+      likes: [],
+      comments: [],
+    });
+    vi.spyOn(apiClient, "fetchBlogs").mockResolvedValueOnce([]);
+    vi.spyOn(apiClient, "getStoredUser").mockReturnValue(null);
+
+    const { container } = renderWithRouter(<BlogDetail theme={mockTheme} />);
+
+    await waitFor(() => {
+      expect(container.querySelector(".markdown-body video")).toHaveProperty(
+        "volume",
+        0.6
+      );
+    });
+  });
+
   it("formats legacy comment names containing an email domain correctly", async () => {
     vi.spyOn(apiClient, "fetchBlogBySlug").mockResolvedValueOnce({
       slug: "test-blog",

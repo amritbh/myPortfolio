@@ -104,6 +104,7 @@ describe("PhotoGallery Inline Carousel", () => {
     expect(video).toHaveAttribute("src", mockImages[2].src);
     expect(video).toHaveProperty("muted", true);
     expect(video).toHaveProperty("autoplay", true);
+    expect(video).toHaveProperty("volume", 0.6);
     expect(screen.getByTestId("carousel-counter")).toHaveTextContent("3 / 3");
   });
 
@@ -122,6 +123,7 @@ describe("PhotoGallery Inline Carousel", () => {
     const video = screen.getByTestId("gallery-video");
     expect(video).toHaveProperty("muted", false);
     expect(video).toHaveProperty("autoplay", false);
+    expect(video).toHaveProperty("volume", 0.6);
     expect(video).toHaveClass("gallery-carousel-video");
   });
 

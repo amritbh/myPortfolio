@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./PhotoGallery.css";
 import { GalleryImage } from "../../portfolio";
 
@@ -19,6 +19,7 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     let isMounted = true;
     setLoading(true);
@@ -46,6 +47,12 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
   }, [destinationId]);
 
   const currentImage = images.length > 0 ? images[currentIndex] : null;
+
+  useEffect(() => {
+    if (currentImage?.type === "video" && videoRef.current) {
+      videoRef.current.volume = 0.6;
+    }
+  }, [currentImage?.src, currentImage?.type]);
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval>;
@@ -83,6 +90,7 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
       >
         {currentImage.type === "video" ? (
           <video
+            ref={videoRef}
             src={currentImage.src}
             controls
             autoPlay={!enableVideoAudio}
