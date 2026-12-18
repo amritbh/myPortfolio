@@ -263,6 +263,13 @@ const BlogDetail: React.FC<BlogDetailProps> = ({ theme, themeMode, onThemeChange
 
   useEffect(() => {
     if (!loading && articleRef.current) {
+      const videos = articleRef.current.querySelectorAll("video");
+      videos.forEach((video) => {
+        if (video.dataset.defaultVolumeInitialized) return;
+        video.volume = 0.6;
+        video.dataset.defaultVolumeInitialized = "true";
+      });
+
       const pres = articleRef.current.querySelectorAll("pre");
       pres.forEach((pre) => {
         // Skip if already added

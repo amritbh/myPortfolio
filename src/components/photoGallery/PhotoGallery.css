@@ -26,6 +26,11 @@
   display: block;
 }
 
+.gallery-carousel-video {
+  object-fit: contain;
+  background-color: #000;
+}
+
 /* Hover "pop out" effect on the entire container */
 .photo-gallery:hover {
   transform: scale(1.15); /* Container pops out of the card boundaries */
@@ -123,20 +128,4 @@
 .gallery-detail-mode .carousel-next {
   right: 0;
   border-radius: 8px 0 0 8px;
-}
-
-.gallery-music-toggle {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  z-index: 12;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.65);
-  color: white;
-  font-size: 0.9rem;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
 }

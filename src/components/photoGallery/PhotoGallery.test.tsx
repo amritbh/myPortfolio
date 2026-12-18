@@ -76,41 +76,6 @@ describe("PhotoGallery Inline Carousel", () => {
     expect(img).toHaveAttribute("src", mockImages[0].src);
   });
 
-  it("plays and pauses optional background music on request", async () => {
-    const play = vi
-      .spyOn(HTMLMediaElement.prototype, "play")
-      .mockResolvedValue(undefined);
-    const pause = vi
-      .spyOn(HTMLMediaElement.prototype, "pause")
-      .mockImplementation(() => {});
-
-    await act(async () => {
-      render(
-        <PhotoGallery
-          destinationId="test-dest"
-          musicSrc="/tilicho-ambient.mp3"
-          musicTitle="Tilicho ambient"
-        />
-      );
-    });
-
-    const toggle = screen.getByRole("button", { name: "Play Tilicho ambient" });
-    await act(async () => {
-      fireEvent.click(toggle);
-    });
-
-    expect(play).toHaveBeenCalledOnce();
-    expect(
-      screen.getByRole("button", { name: "Pause Tilicho ambient" })
-    ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Pause Tilicho ambient" }));
-    expect(pause).toHaveBeenCalledOnce();
-
-    play.mockRestore();
-    pause.mockRestore();
-  });
-
   it("shows correct counter text for first image (1 / 3)", async () => {
     await act(async () => {
       render(<PhotoGallery destinationId="test-dest" />);
@@ -137,7 +102,40 @@ describe("PhotoGallery Inline Carousel", () => {
     const video = screen.getByTestId("gallery-video");
     expect(video.tagName).toBe("VIDEO");
     expect(video).toHaveAttribute("src", mockImages[2].src);
+    expect(video).toHaveProperty("muted", true);
+    expect(video).toHaveProperty("autoplay", true);
+    expect(video).toHaveProperty("volume", 0.6);
     expect(screen.getByTestId("carousel-counter")).toHaveTextContent("3 / 3");
+  });
+
+  it("allows sound for videos in detail mode", async () => {
+    await act(async () => {
+      render(
+        <PhotoGallery
+          destinationId="test-dest"
+          detailMode
+          videoAudioEnabled
+        />
+      );
+    });
+
+    fireEvent.click(screen.getByTestId("carousel-prev"));
+    const video = screen.getByTestId("gallery-video");
+    expect(video).toHaveProperty("muted", false);
+    expect(video).toHaveProperty("autoplay", false);
+    expect(video).toHaveProperty("volume", 0.6);
+    expect(video).toHaveClass("gallery-carousel-video");
+  });
+
+  it("keeps detail videos muted when no soundtrack is configured", async () => {
+    await act(async () => {
+      render(<PhotoGallery destinationId="test-dest" detailMode />);
+    });
+
+    fireEvent.click(screen.getByTestId("carousel-prev"));
+    const video = screen.getByTestId("gallery-video");
+    expect(video).toHaveProperty("muted", true);
+    expect(video).toHaveProperty("autoplay", true);
   });
 
   it("stops propagation on arrow clicks to prevent card navigation", async () => {
